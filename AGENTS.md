@@ -50,8 +50,8 @@ All content pages use YAML frontmatter. Project files in `_projects/` require `t
 ## FDE resume
 
 - A second resume track for forward deployed engineer (FDE) roles. Source in John's job-search repo (`documents/resume-fde/resume.html`).
-- `assets/hoeksema-fde-resume.pdf` is always the latest FDE resume. John sends this link himself; no site page links it.
-- `assets/resumes/hoeksema-fde-resume-X.Y.pdf` keeps every FDE version.
+- `assets/Hoeksema-FDE-Resume.pdf` is always the latest FDE resume. John sends this link himself; no site page links it.
+- `assets/resumes/Hoeksema-FDE-Resume-X.Y.pdf` keeps every FDE version.
 
 | Version | Date | Notes |
 |---|---|---|
