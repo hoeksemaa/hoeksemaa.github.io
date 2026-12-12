@@ -1,7 +1,26 @@
 /* ==========================================================
    HOEKSEMA.GITHUB.IO — STYLE
-   Dark theme. Geist Mono. Orange where humans touch.
+   Light theme. Geist Mono. Orange where humans touch.
    ========================================================== */
+
+/* ─── Palette ──────────────────────────────────────────── */
+/* One place for every color. Bright orange is for bars, borders and
+   fills; small orange text uses --accent-ink so it reads on white. */
+:root {
+    --bg: #FFFFFF;
+    --bg-sidebar: #F5F5F4;
+    --surface: #F7F7F6;
+    --surface-hover: #F0F0EE;
+    --border: #E3E3E1;
+    --text: #141414;
+    --muted: #666666;
+    --muted-2: #767676;
+    --accent: var(--accent);
+    --accent-strong: #E85A00;
+    --accent-ink: #C24A00;
+    --on-accent: #141414;
+    --code: #0077A3;
+}
 
 /* ─── Reset / Base ─────────────────────────────────────── */
 *, *::before, *::after {
@@ -11,8 +30,8 @@
 }
 
 html {
-    background: #141414;
-    color: #F0F0F0;
+    background: var(--bg);
+    color: var(--text);
     font-family: 'Geist Mono', 'Courier New', monospace;
     font-size: 14px;
     line-height: 1.4;
@@ -21,7 +40,7 @@ html {
 body {
     display: block;
     min-height: 100vh;
-    background: #141414;
+    background: var(--bg);
 }
 
 /* ─── Sidebar Nav ──────────────────────────────────────── */
@@ -35,8 +54,8 @@ body {
     left: 0;
     height: 100vh;
     width: 72px;
-    background: #0D0D0D;
-    border-right: 1px solid #2A2A2A;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -52,14 +71,14 @@ body {
     width: 72px;
     height: 66px;
     cursor: pointer;
-    color: #666;
+    color: var(--muted);
     font-size: 30px;
     flex-shrink: 0;
     transition: color 80ms;
 }
 
 .nav-hamburger:hover {
-    color: #F0F0F0;
+    color: var(--text);
 }
 
 .nav-item {
@@ -68,7 +87,7 @@ body {
     gap: 18px;
     padding: 0 21px;
     text-decoration: none;
-    color: #666;
+    color: var(--muted);
     min-height: 66px;
     white-space: nowrap;
     transition: color 80ms;
@@ -87,13 +106,13 @@ body {
 }
 
 .nav-item:hover {
-    color: #F0F0F0;
+    color: var(--text);
     text-decoration: none;
 }
 
 .nav-item.active {
-    color: #FF6200;
-    border-left-color: #FF6200;
+    color: var(--accent-ink);
+    border-left-color: var(--accent);
 }
 
 .nav-label {
@@ -131,7 +150,7 @@ h1 {
     font-size: 32px;
     font-weight: 700;
     line-height: 1.2;
-    color: #FF6200;
+    color: var(--accent-strong);
     margin-top: 72px;   /* ~two blank lines above section-level headings */
     margin-bottom: 24px;
 }
@@ -145,7 +164,7 @@ h2 {
     font-size: 24px;
     font-weight: 700;
     line-height: 1.2;
-    color: #F0F0F0;
+    color: var(--text);
     margin-top: 48px;   /* ~one blank line */
     margin-bottom: 16px;
 }
@@ -154,7 +173,7 @@ h3 {
     font-size: 20px;
     font-weight: 500;
     line-height: 1.2;
-    color: #F0F0F0;
+    color: var(--text);
     margin-top: 16px;
     margin-bottom: 12px;
 }
@@ -163,14 +182,14 @@ h4, h5, h6 {
     font-size: 16px;
     font-weight: 500;
     line-height: 1.2;
-    color: #F0F0F0;
+    color: var(--text);
     margin-top: 12px;
     margin-bottom: 8px;
 }
 
 p {
     margin-bottom: 16px;
-    color: #F0F0F0;
+    color: var(--text);
 }
 
 ul, ol {
@@ -188,7 +207,7 @@ strong {
 
 /* ─── Links ────────────────────────────────────────────── */
 a {
-    color: #FF6200;
+    color: var(--accent-ink);
     text-decoration: none;
     transition: text-decoration 80ms;
 }
@@ -198,7 +217,7 @@ a:hover {
 }
 
 a:focus-visible {
-    outline: 2px solid #FF6200;
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
     border-radius: 2px;
 }
@@ -223,33 +242,33 @@ a:focus-visible {
     align-items: center;
     gap: 16px;
     padding: 12px 16px;
-    background: #1A1A1A;
-    border: 1px solid #2A2A2A;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 2px;
     min-height: 44px;
     text-decoration: none;
-    color: #F0F0F0;
+    color: var(--text);
     transition: border-color 80ms, background 80ms;
 }
 
 .post-item:hover {
-    border-color: #FF6200;
-    background: #1E1E1E;
+    border-color: var(--accent);
+    background: var(--surface-hover);
     text-decoration: none;
-    color: #F0F0F0;
+    color: var(--text);
 }
 
 .post-title {
-    color: #F0F0F0;
+    color: var(--text);
     font-size: 14px;
 }
 
 .post-item:hover .post-title {
-    color: #FF6200;
+    color: var(--accent-ink);
 }
 
 .post-date {
-    color: #666;
+    color: var(--muted);
     font-size: 11px;
     letter-spacing: 0.05em;
     white-space: nowrap;
@@ -265,7 +284,7 @@ a:focus-visible {
     object-fit: cover;
     display: block;
     margin: 0 auto 24px;
-    border: 1px solid #2A2A2A;
+    border: 1px solid var(--border);
 }
 
 /* ─── Home Centered Layout ────────────────────────────── */
@@ -301,7 +320,7 @@ a:focus-visible {
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border: 1px solid #2A2A2A;
+    border: 1px solid var(--border);
     border-radius: 14px;
     transition: border-color 80ms, transform 120ms;
 }
@@ -311,7 +330,7 @@ a:focus-visible {
     font-weight: 500;
     line-height: 1.3;
     text-align: center;
-    color: #F0F0F0;
+    color: var(--text);
 }
 
 .home-project:hover {
@@ -319,28 +338,28 @@ a:focus-visible {
 }
 
 .home-project:hover img {
-    border-color: #FF6200;
+    border-color: var(--accent);
     transform: translateY(-2px);
 }
 
 .home-project:hover .home-project-label {
-    color: #FF6200;
+    color: var(--accent-ink);
 }
 
 /* ─── Code ─────────────────────────────────────────────── */
 code {
-    background: #1A1A1A;
-    border: 1px solid #2A2A2A;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 2px;
     padding: 1px 4px;
     font-family: 'Geist Mono', 'Courier New', monospace;
     font-size: 13px;
-    color: #00D4FF;
+    color: var(--code);
 }
 
 pre {
-    background: #1A1A1A;
-    border: 1px solid #2A2A2A;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 2px;
     padding: 16px;
     overflow-x: auto;
@@ -351,7 +370,7 @@ pre code {
     background: none;
     border: none;
     padding: 0;
-    color: #F0F0F0;
+    color: var(--text);
 }
 
 /* ─── Images ───────────────────────────────────────────── */
@@ -376,12 +395,12 @@ pre code {
 .post-header {
     margin-bottom: 32px;
     padding-bottom: 16px;
-    border-bottom: 1px solid #2A2A2A;
+    border-bottom: 1px solid var(--border);
 }
 
 .post-header time {
     display: block;
-    color: #666;
+    color: var(--muted);
     font-size: 11px;
     letter-spacing: 0.05em;
     margin-top: 8px;
@@ -390,17 +409,17 @@ pre code {
 /* ─── Horizontal Rule ───────────────────────────────────── */
 hr {
     border: none;
-    border-top: 1px solid #2A2A2A;
+    border-top: 1px solid var(--border);
     margin: 24px 0;
 }
 
 /* ─── Blockquote ────────────────────────────────────────── */
 blockquote {
-    border-left: 2px solid #FF6200;
+    border-left: 2px solid var(--accent);
     padding: 8px 16px;
     margin: 16px 0;
-    background: #1A1A1A;
-    color: #F0F0F0;
+    background: var(--surface);
+    color: var(--text);
 }
 
 blockquote p:last-child {
@@ -409,8 +428,8 @@ blockquote p:last-child {
 
 /* ─── Blue Box Explainer ──────────────────────────────────── */
 .blue-box {
-    background: #0D3047;
-    border: 1px solid #00D4FF;
+    background: #EAF6FB;
+    border: 1px solid #00A3CC;
     border-radius: 2px;
     padding: 16px 20px;
     width: 90%;
@@ -423,15 +442,15 @@ blockquote p:last-child {
 
 .blue-box-title {
     display: block;
-    color: #00D4FF;
+    color: #00708C;
     font-weight: 700;
     margin-bottom: 8px;
 }
 
 /* ─── Green Box Explainer ─────────────────────────────────── */
 .green-box {
-    background: #0D3D2A;
-    border: 1px solid #00FF88;
+    background: #EAF8F0;
+    border: 1px solid #00B862;
     border-radius: 2px;
     padding: 16px 20px;
     width: 90%;
@@ -444,7 +463,7 @@ blockquote p:last-child {
 
 .green-box-title {
     display: block;
-    color: #00FF88;
+    color: #00703C;
     font-weight: 700;
     margin-bottom: 8px;
 }
@@ -467,7 +486,7 @@ blockquote p:last-child {
 }
 
 .essay-subtitle {
-    color: #999;
+    color: var(--muted-2);
     font-style: italic;
     margin-top: -16px;
     margin-bottom: 24px;
@@ -492,10 +511,10 @@ blockquote p:last-child {
     flex: 1 1 150px;
     min-height: 56px;
     padding: 12px 8px;
-    background: #1A1A1A;
-    border: 1px solid #FF6200;
+    background: var(--surface);
+    border: 1px solid var(--accent);
     border-radius: 2px;
-    color: #FF6200;
+    color: var(--accent-ink);
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -513,14 +532,14 @@ blockquote p:last-child {
 }
 
 .essay-button:hover {
-    background: #FF6200;
-    color: #141414;
+    background: var(--accent);
+    color: var(--on-accent);
     text-decoration: none;
 }
 
 .essay-toc {
-    background: #1A1A1A;
-    border: 1px solid #2A2A2A;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 2px;
     padding: 16px 20px;
     margin: 24px 0 32px;
@@ -528,7 +547,7 @@ blockquote p:last-child {
 
 .essay-toc-title {
     display: block;
-    color: #666;
+    color: var(--muted);
     font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -560,7 +579,7 @@ blockquote p:last-child {
 /* Captions read as an aside, not a paragraph, so they wrap at half the
    column instead of running the full measure under the image. */
 .essay-figure figcaption {
-    color: #999;
+    color: var(--muted-2);
     font-size: 13px;
     max-width: 50%;
     margin: 8px auto 0;
@@ -596,9 +615,9 @@ blockquote p:last-child {
     width: 32px;
     height: 32px;
     border-radius: 2px;
-    background: rgba(20, 20, 20, 0.85);
-    border: 1px solid #FF6200;
-    color: #FF6200;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--accent);
+    color: var(--accent-ink);
     font-size: 16px;
     line-height: 1;
     opacity: 0;
@@ -611,8 +630,8 @@ blockquote p:last-child {
 }
 
 .img-link-badge:hover {
-    background: #FF6200;
-    color: #141414;
+    background: var(--accent);
+    color: var(--on-accent);
     text-decoration: none;
 }
 
@@ -650,8 +669,8 @@ blockquote p:last-child {
 
     .nav-toggle:checked ~ .sidebar {
         width: 200px;
-        border-right: 1px solid #2A2A2A;
-        box-shadow: 0 0 32px rgba(0, 0, 0, 0.7);
+        border-right: 1px solid var(--border);
+        box-shadow: 0 0 32px rgba(0, 0, 0, 0.15);
     }
 
     /* The hamburger escapes the zero-width sidebar as a fixed button. */
@@ -664,7 +683,7 @@ blockquote p:last-child {
         height: 48px;
         font-size: 26px;
         z-index: 102;
-        color: #F0F0F0;
+        color: var(--text);
     }
 
     .content {
