@@ -9,7 +9,7 @@ title: Home
 
 ![Yosemite](/assets/images/yosemite.jpg){: .profile-photo}
 
-I build across the whole stack and have really been enjoying simulations lately (see below). I'm looking for a forward deployed engineering role in NYC.
+I build across the whole stack and have enjoyed simulations lately (see below). I'm looking for a forward deployed engineering role in NYC.
 
 </div>
 
