@@ -1,28 +1,30 @@
 /* ==========================================================
-   HOEKSEMA.GITHUB.IO — STYLE
-   Light theme. Geist Mono. Orange where humans touch.
+   JOHNHOEKSEMA.COM — STYLE
+   Paper and ink. Newsreader for reading, Geist Mono for labels.
+   Orange only where a hand touches: links, focus, the open page.
    ========================================================== */
 
-/* ─── Palette ──────────────────────────────────────────── */
-/* One place for every color. Bright orange is for bars, borders and
-   fills; small orange text uses --accent-ink so it reads on white. */
+/* ─── Palette and type ─────────────────────────────────── */
+/* One place for every color. --accent is the bright orange for
+   underlines and focus rings; orange TEXT uses --accent-ink, which
+   reads at 6.9:1 on the paper. */
 :root {
-    --bg: #FFFFFF;
-    --bg-sidebar: #F5F5F4;
-    --surface: #F7F7F6;
-    --surface-hover: #F0F0EE;
-    --border: #E3E3E1;
-    --text: #141414;
-    --muted: #666666;
-    --muted-2: #767676;
-    --accent: var(--accent);
-    --accent-strong: #E85A00;
-    --accent-ink: #C24A00;
-    --on-accent: #141414;
-    --code: #0077A3;
+    --paper: #F4F1EA;
+    --paper-2: #ECE8DE;     /* code, notes, quiet fills */
+    --rule: #D9D3C6;        /* hairlines */
+    --ink: #1C1A17;
+    --ink-2: #5F5A51;       /* secondary text, 6.1:1 on the paper */
+    --accent: #FF6200;
+    --accent-ink: #B84500;
+    --blue-note: #3B6E8F;
+    --green-note: #3F7D55;
+
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --measure: 640px;       /* one column for every page */
 }
 
-/* ─── Reset / Base ─────────────────────────────────────── */
+/* ─── Reset / base ─────────────────────────────────────── */
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -30,446 +32,511 @@
 }
 
 html {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Geist Mono', 'Courier New', monospace;
-    font-size: 14px;
-    line-height: 1.4;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.55;
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* A faint paper grain over the whole canvas: SVG noise in the ink
+   color, a few percent opaque. */
+html {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .10 0 0 0 0 .09 .055 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 body {
-    display: block;
     min-height: 100vh;
-    background: var(--bg);
 }
 
-/* ─── Sidebar Nav ──────────────────────────────────────── */
-.nav-toggle {
-    display: none;
+::selection {
+    background: #FFD9BF;
+    color: var(--ink);
 }
 
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 72px;
-    background: var(--bg-sidebar);
-    border-right: 1px solid var(--border);
+/* ─── Masthead ─────────────────────────────────────────── */
+/* Name on the left, four quiet links on the right, one ink rule
+   under both. On a phone the links drop to a second line; no menu. */
+.masthead {
+    width: min(var(--measure), calc(100% - 48px));
+    margin: 40px auto 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ink);
     display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: width 150ms ease;
-    z-index: 100;
-    padding-top: 12px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
 }
 
-.nav-hamburger {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 72px;
-    height: 66px;
-    cursor: pointer;
-    color: var(--muted);
-    font-size: 30px;
-    flex-shrink: 0;
-    transition: color 80ms;
-}
-
-.nav-hamburger:hover {
-    color: var(--text);
-}
-
-.nav-item {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 0 21px;
-    text-decoration: none;
-    color: var(--muted);
-    min-height: 66px;
-    white-space: nowrap;
-    transition: color 80ms;
-    font-size: 17px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    border-left: 3px solid transparent;
-    flex-shrink: 0;
-}
-
-.nav-item i {
-    font-size: 27px;
-    flex-shrink: 0;
-    width: 30px;
-    text-align: center;
-}
-
-.nav-item:hover {
-    color: var(--text);
+.masthead-name {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--ink);
     text-decoration: none;
 }
 
-.nav-item.active {
-    color: var(--accent-ink);
-    border-left-color: var(--accent);
+.masthead-name:hover {
+    color: var(--ink);
 }
 
-.nav-label {
-    font-size: 17px;
-    letter-spacing: 0.05em;
-    font-weight: 500;
+.masthead-nav {
+    display: flex;
+    gap: 20px;
 }
 
-/* Desktop: expand on hover */
-@media (min-width: 641px) {
-    .sidebar:hover {
-        width: 200px;
-    }
+.masthead-nav a {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink-2);
+    text-decoration: none;
+    text-underline-offset: 6px;
 }
 
-/* ─── Content Area ─────────────────────────────────────── */
+.masthead-nav a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
+.masthead-nav a.active {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+}
+
+/* ─── Content column ───────────────────────────────────── */
 .content {
-    max-width: 50vw;
-    width: 100%;
+    width: min(var(--measure), calc(100% - 48px));
     margin: 0 auto;
-    padding: 32px;
-}
-
-/* On screens too narrow to center without overlapping sidebar */
-@media (max-width: 736px) {
-    .content {
-        margin-left: 72px;
-        margin-right: 0;
-        max-width: calc(100vw - 72px);
-    }
+    padding: 40px 0 96px;
 }
 
 /* ─── Typography ───────────────────────────────────────── */
 h1 {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--accent-strong);
-    margin-top: 72px;   /* ~two blank lines above section-level headings */
-    margin-bottom: 24px;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 56px 0 20px;
 }
 
-/* The page-title h1 keeps sitting at the top */
+/* The page-title h1 sits at the top of the column. */
 h1:first-of-type {
     margin-top: 0;
 }
 
 h2 {
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.2;
-    color: var(--text);
-    margin-top: 48px;   /* ~one blank line */
-    margin-bottom: 16px;
+    margin: 44px 0 12px;
 }
 
 h3 {
     font-size: 20px;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--text);
-    margin-top: 16px;
-    margin-bottom: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 28px 0 8px;
 }
 
 h4, h5, h6 {
-    font-size: 16px;
+    font-family: var(--mono);
+    font-size: 13px;
     font-weight: 500;
-    line-height: 1.2;
-    color: var(--text);
-    margin-top: 12px;
-    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+    margin: 24px 0 8px;
 }
 
 p {
-    margin-bottom: 16px;
-    color: var(--text);
+    margin-bottom: 1em;
 }
 
 ul, ol {
-    padding-left: 20px;
-    margin-bottom: 16px;
+    padding-left: 22px;
+    margin-bottom: 1em;
 }
 
 li {
-    margin-bottom: 8px;
+    margin-bottom: 0.35em;
+}
+
+li::marker {
+    color: var(--ink-2);
 }
 
 strong {
-    font-weight: 700;
+    font-weight: 600;
+}
+
+/* Essays set as a book column: justified and hyphenated, where the
+   column is wide enough. Short pages with long URLs stay ragged. */
+@media (min-width: 641px) {
+    .page-posts .content > p,
+    .page-posts .blue-box p,
+    .page-posts .green-box p {
+        text-align: justify;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
 }
 
 /* ─── Links ────────────────────────────────────────────── */
+/* Ink text with an orange underline: a link reads as part of the
+   sentence, and the orange marks where a reader can go. */
 a {
-    color: var(--accent-ink);
-    text-decoration: none;
-    transition: text-decoration 80ms;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 80ms, background-color 80ms;
 }
 
 a:hover {
-    text-decoration: underline;
+    color: var(--accent-ink);
 }
 
 a:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline-offset: 3px;
 }
 
-/* Nav items override link colors */
-.nav-item,
-.nav-item:hover {
-    color: inherit;
-}
-
-/* ─── Post / Project Card Lists ────────────────────────── */
-.post-list {
+/* ─── Section labels ───────────────────────────────────── */
+/* Small mono caps with a hairline that runs to the edge. */
+.section-label {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 8px;
-}
-
-.post-item {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    padding: 12px 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    min-height: 44px;
-    text-decoration: none;
-    color: var(--text);
-    transition: border-color 80ms, background 80ms;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+    margin: 48px 0 16px;
 }
 
-.post-item:hover {
-    border-color: var(--accent);
-    background: var(--surface-hover);
-    text-decoration: none;
-    color: var(--text);
+.section-label::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--rule);
 }
 
-.post-title {
-    color: var(--text);
-    font-size: 14px;
+/* ─── Home: intro ──────────────────────────────────────── */
+.intro {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "photo head"
+        "photo body";
+    column-gap: 28px;
 }
 
-.post-item:hover .post-title {
-    color: var(--accent-ink);
-}
-
-.post-date {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-/* ─── Profile Photo ────────────────────────────────────── */
-.profile-photo {
-    width: 450px;
-    max-width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    object-fit: cover;
+.intro-photo {
+    grid-area: photo;
     display: block;
-    margin: 0 auto 24px;
-    border: 1px solid var(--border);
+    width: 148px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid var(--rule);
 }
 
-/* ─── Home Centered Layout ────────────────────────────── */
-.home-centered {
-    text-align: center;
+.intro h1 {
+    grid-area: head;
+    align-self: end;
+    font-size: 40px;
+    margin: 0 0 10px;
+}
+
+.intro p {
+    grid-area: body;
     font-size: 21px;
+    line-height: 1.4;
+    margin: 0;
 }
 
-.home-centered h1 {
-    font-size: 48px;
+/* ─── Link bar ─────────────────────────────────────────── */
+/* One ink-ruled strip, split into cells: the contact links read as a
+   single object, not five buttons. */
+.link-bar {
+    display: flex;
+    margin-top: 32px;
+    border: 1px solid var(--ink);
 }
 
-/* ─── Home: project icons ────────────────────────────── */
-.home-projects {
+.link-bar a {
+    flex: 1 1 0;
+    padding: 9px 8px;
+    border-left: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+    text-align: center;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.link-bar a:first-child {
+    border-left: none;
+}
+
+.link-bar a:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* ─── Home: work plates ────────────────────────────────── */
+/* Looping clips as printed plates: square, hairline border, a
+   numbered caption. Each loop is an animated WebP in an <img>, so
+   nothing here is a <video> for the visit beacon to count. Readers
+   who ask for less motion get the still frame. */
+.plates {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    max-width: 600px;
-    margin: 8px auto 32px;
 }
 
-.home-project {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+.plate {
+    display: block;
+    color: var(--ink);
     text-decoration: none;
 }
 
-.home-project img {
+.plate img {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    transition: border-color 80ms, transform 120ms;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+    transition: border-color 120ms;
 }
 
-.home-project-label {
-    font-size: 15px;
-    font-weight: 500;
+.plate-caption {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 17px;
     line-height: 1.3;
-    text-align: center;
-    color: var(--text);
 }
 
-.home-project:hover {
+.plate-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+}
+
+.plate-title::after {
+    content: " \2197";
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-2);
+}
+
+.plate:hover {
+    color: var(--ink);
+}
+
+.plate:hover img {
+    border-color: var(--ink);
+}
+
+.plate:hover .plate-title {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+}
+
+/* ─── Lists of posts, projects, videos ─────────────────── */
+/* A table of contents: title, dotted leader, date. */
+.post-list {
+    margin: 4px 0 32px;
+}
+
+.post-item {
+    display: flex;
+    align-items: baseline;
+    padding: 5px 0;
+    color: var(--ink);
     text-decoration: none;
 }
 
-.home-project:hover img {
-    border-color: var(--accent);
-    transform: translateY(-2px);
+.post-title {
+    order: 1;
+    flex: 0 1 auto;
 }
 
-.home-project:hover .home-project-label {
-    color: var(--accent-ink);
+.post-item::after {
+    content: "";
+    order: 2;
+    flex: 1 0 24px;
+    margin: 0 10px;
+    border-bottom: 1px dotted var(--ink-2);
+    opacity: 0.55;
+    transform: translateY(-5px);
+}
+
+.post-date {
+    order: 3;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-2);
+    white-space: nowrap;
+}
+
+.post-item:hover {
+    color: var(--ink);
+}
+
+.post-item:hover .post-title {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+}
+
+/* ─── Profile photo (no page uses it now; kept for old markup) ─ */
+.profile-photo {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    border: 1px solid var(--rule);
 }
 
 /* ─── Code ─────────────────────────────────────────────── */
 code {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    padding: 1px 4px;
-    font-family: 'Geist Mono', 'Courier New', monospace;
-    font-size: 13px;
-    color: var(--code);
+    font-family: var(--mono);
+    font-size: 0.8em;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 1px 5px;
+    color: var(--ink);
 }
 
 pre {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 2px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
     padding: 16px;
     overflow-x: auto;
-    margin-bottom: 16px;
+    margin-bottom: 1.2em;
+    line-height: 1.5;
 }
 
 pre code {
     background: none;
     border: none;
     padding: 0;
-    color: var(--text);
 }
 
-/* ─── Images ───────────────────────────────────────────── */
+/* ─── Images and video ─────────────────────────────────── */
 .content img {
     max-width: 100%;
     height: auto;
 }
 
-/* ─── Video ────────────────────────────────────────────── */
-/* Height-capped like the explainer-box images, so portrait phone
-   footage doesn't run the length of the page. */
+/* Height-capped, so portrait phone footage does not run the length
+   of the page. */
 .content video {
     display: block;
     max-width: 100%;
     max-height: 70vh;
     width: auto;
-    margin: 24px auto;
+    margin: 28px auto;
     background: #000;
 }
 
-/* ─── Post Page ─────────────────────────────────────────── */
+/* ─── Post page ────────────────────────────────────────── */
 .post-header {
     margin-bottom: 32px;
     padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
 }
 
 .post-header time {
     display: block;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.05em;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-2);
     margin-top: 8px;
 }
 
-/* ─── Horizontal Rule ───────────────────────────────────── */
+/* ─── Rule: a printer's asterism, not a line ───────────── */
 hr {
     border: none;
-    border-top: 1px solid var(--border);
-    margin: 24px 0;
+    margin: 36px 0;
+    text-align: center;
+    line-height: 1;
 }
 
-/* ─── Blockquote ────────────────────────────────────────── */
+hr::after {
+    content: "\2042";
+    font-size: 20px;
+    color: var(--ink-2);
+}
+
+/* ─── Blockquote ───────────────────────────────────────── */
 blockquote {
     border-left: 2px solid var(--accent);
-    padding: 8px 16px;
-    margin: 16px 0;
-    background: var(--surface);
-    color: var(--text);
+    padding: 2px 0 2px 20px;
+    margin: 24px 0;
+    font-style: italic;
 }
 
 blockquote p:last-child {
     margin-bottom: 0;
 }
 
-/* ─── Blue Box Explainer ──────────────────────────────────── */
-.blue-box {
-    background: #EAF6FB;
-    border: 1px solid #00A3CC;
-    border-radius: 2px;
-    padding: 16px 20px;
-    width: 90%;
-    margin: 24px auto;
-}
-
-.blue-box > *:last-child {
-    margin-bottom: 0;
-}
-
-.blue-box-title {
-    display: block;
-    color: #00708C;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-/* ─── Green Box Explainer ─────────────────────────────────── */
+/* ─── Explainer notes (blue and green boxes) ───────────── */
+/* Notes in the margin of a printed page: a darker sheet with a
+   colored edge. Blue and green keep their old meanings. */
+.blue-box,
 .green-box {
-    background: #EAF8F0;
-    border: 1px solid #00B862;
-    border-radius: 2px;
+    background: var(--paper-2);
+    border-left: 3px solid var(--blue-note);
     padding: 16px 20px;
-    width: 90%;
-    margin: 24px auto;
+    margin: 28px 0;
+    font-size: 17px;
 }
 
+.green-box {
+    border-left-color: var(--green-note);
+}
+
+.blue-box > *:last-child,
 .green-box > *:last-child {
     margin-bottom: 0;
 }
 
+.blue-box-title,
 .green-box-title {
     display: block;
-    color: #00703C;
-    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue-note);
     margin-bottom: 8px;
 }
 
-/* Images inside explainer boxes: centered, height-capped so tall
-   portrait photos don't take over the page */
+.green-box-title {
+    color: var(--green-note);
+}
+
+/* Images inside notes: centered, height-capped so tall portrait
+   photos do not take over the page. */
 .blue-box img,
 .green-box img {
     display: block;
@@ -479,78 +546,80 @@ blockquote p:last-child {
     margin: 0 auto;
 }
 
-/* ─── Essay: header / subtitle / link buttons / TOC / captioned figures ── */
-/* Scoped to the essay header so the site's other h1s keep their left edge. */
+/* ─── Essay: header, link strip, contents, figures ─────── */
 .essay-header {
     text-align: center;
+    margin-bottom: 28px;
+}
+
+.essay-header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
 }
 
 .essay-subtitle {
-    color: var(--muted-2);
+    font-size: 20px;
     font-style: italic;
-    margin-top: -16px;
-    margin-bottom: 24px;
+    color: var(--ink-2);
+    text-wrap: balance;
 }
 
+/* Same strip as the home link bar: one ink-ruled object, cells
+   divided by rules. Labels may wrap to a second line. */
 .essay-buttons {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 32px;
+    margin-bottom: 36px;
+    border: 1px solid var(--ink);
 }
 
-/* Three buttons share one row on a full-width column, so the padding and
-   type are trimmed and the label is allowed to wrap onto a second line
-   instead of forcing a row break. The icon and label live together in one
-   span: as separate flex items the label box would keep the full leftover
-   width and centre its lines inside it, stranding the icon out at the edge. */
 .essay-button {
+    flex: 1 1 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 1 1 150px;
-    min-height: 56px;
-    padding: 12px 8px;
-    background: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: 2px;
-    color: var(--accent-ink);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    min-height: 52px;
+    padding: 10px 12px;
+    border-left: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 13px;
     line-height: 1.3;
     text-align: center;
     text-wrap: balance;
-    transition: background 80ms, color 80ms;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.essay-button:first-child {
+    border-left: none;
 }
 
 .essay-button i {
     margin-right: 6px;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1;
-    vertical-align: -3px;
+    vertical-align: -2px;
 }
 
 .essay-button:hover {
-    background: var(--accent);
-    color: var(--on-accent);
-    text-decoration: none;
+    background: var(--ink);
+    color: var(--paper);
 }
 
 .essay-toc {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    padding: 16px 20px;
-    margin: 24px 0 32px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0;
+    margin: 24px 0 36px;
 }
 
 .essay-toc-title {
     display: block;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
     margin-bottom: 8px;
 }
 
@@ -562,9 +631,9 @@ blockquote p:last-child {
     margin-bottom: 4px;
 }
 
-/* Captioned figures: image and caption centered, caption in gray */
+/* Captioned figures: image and caption centered. */
 .essay-figure {
-    margin: 24px auto;
+    margin: 32px auto;
     text-align: center;
 }
 
@@ -576,26 +645,24 @@ blockquote p:last-child {
     width: auto;
 }
 
-/* Captions read as an aside, not a paragraph, so they wrap at half the
-   column instead of running the full measure under the image. */
+/* Captions read as an aside, not a paragraph, so they wrap at most
+   of the column instead of the full measure. */
 .essay-figure figcaption {
-    color: var(--muted-2);
-    font-size: 13px;
-    max-width: 50%;
-    margin: 8px auto 0;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink-2);
+    max-width: 75%;
+    margin: 10px auto 0;
     text-align: center;
 }
 
-/* A captioned video keeps the figure's own spacing, not the standalone
-   video margin, so the caption sits as close as an image caption does. */
+/* A captioned video keeps the figure's own spacing. */
 .essay-figure video {
     margin: 0 auto;
 }
 
-/* ─── Sourced images: hover reveals a link to where they came from ──
-   Borrowed figures carry their source instead of spending a caption line
-   on it. The wrapper shrink-wraps the image so the badge pins to the
-   picture's own corner, not the column's. */
+/* ─── Sourced images: hover shows a link to the source ─── */
 .img-link {
     position: relative;
     display: block;
@@ -614,14 +681,14 @@ blockquote p:last-child {
     justify-content: center;
     width: 32px;
     height: 32px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid var(--accent);
-    color: var(--accent-ink);
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    color: var(--ink);
     font-size: 16px;
     line-height: 1;
+    text-decoration: none;
     opacity: 0;
-    transition: opacity 120ms, background 80ms, color 80ms;
+    transition: opacity 120ms, background-color 80ms, color 80ms;
 }
 
 .img-link:hover .img-link-badge,
@@ -630,12 +697,11 @@ blockquote p:last-child {
 }
 
 .img-link-badge:hover {
-    background: var(--accent);
-    color: var(--on-accent);
-    text-decoration: none;
+    background: var(--ink);
+    color: var(--paper);
 }
 
-/* No hover to reveal it on a touch screen, so it just stays put. */
+/* No hover on a touch screen, so the badge stays put. */
 @media (hover: none) {
     .img-link-badge { opacity: 1; }
 }
@@ -643,123 +709,192 @@ blockquote p:last-child {
 /* Centered display equation */
 .essay-equation {
     text-align: center;
-    font-size: 18px;
+    font-size: 20px;
     margin: 24px 0;
 }
 
-/* ─── Contact Methods ─────────────────────────────────────── */
+/* ─── About: contact list ──────────────────────────────── */
 .contact-method {
-    margin-bottom: 24px;
+    margin-bottom: 18px;
 }
 
-/* ─── Mobile ─────────────────────────────────────────────── */
+.contact-method strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+}
+
+/* ─── Phone ────────────────────────────────────────────── */
+/* Every piece of text is 16px or larger here. */
 @media (max-width: 640px) {
-    /* The sidebar no longer reserves 72px of a small screen: it collapses
-       to nothing and slides in as an overlay when the hamburger opens it. */
-    .sidebar {
-        width: 0;
-        border-right: none;
-        padding-top: 56px;
+    html {
+        font-size: 17px;
     }
 
-    /* On mobile, hover does nothing; use toggle */
-    .sidebar:hover {
-        width: 0;
-    }
-
-    .nav-toggle:checked ~ .sidebar {
-        width: 200px;
-        border-right: 1px solid var(--border);
-        box-shadow: 0 0 32px rgba(0, 0, 0, 0.15);
-    }
-
-    /* The hamburger escapes the zero-width sidebar as a fixed button. */
-    .nav-hamburger {
-        display: flex;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 48px;
-        height: 48px;
-        font-size: 26px;
-        z-index: 102;
-        color: var(--text);
-    }
-
+    .masthead,
     .content {
-        margin-left: 0;
-        max-width: 100vw;
-        padding: 52px 12px 16px;
+        width: calc(100% - 40px);
     }
 
-    h1 {
-        font-size: 24px;
+    .masthead {
+        margin-top: 24px;
     }
 
-    h2 {
+    .masthead-name {
         font-size: 20px;
     }
 
-    .profile-photo {
-        width: clamp(288px, 60vw, 360px);
-    }
-
-    .home-centered {
-        font-size: 16px;
-    }
-
-    /* Three tiles across a phone would wrap the mono labels onto three
-       lines, so the icons become a list: thumbnail left, label right. */
-    .home-projects {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        max-width: 290px;
-    }
-
-    .home-project {
-        flex-direction: row;
+    .masthead-nav {
         gap: 16px;
     }
 
-    .home-project img {
-        width: 72px;
-        flex-shrink: 0;
-        border-radius: 10px;
-    }
-
-    .home-project-label {
+    .masthead-nav a {
         font-size: 16px;
-        text-align: left;
     }
 
-    .home-centered h1 {
-        font-size: clamp(29px, 7vw, 36px);
+    .content {
+        padding: 28px 0 64px;
     }
 
-    /* Half a phone-width column would break a caption into a ragged
-       stack, so it takes the full measure here. */
+    h1 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    h4, h5, h6,
+    .section-label,
+    .essay-toc-title,
+    .blue-box-title,
+    .green-box-title,
+    .contact-method strong,
+    .post-header time {
+        font-size: 16px;
+    }
+
+    code {
+        font-size: 16px;
+    }
+
+    /* Photo and greeting share a row; the sentence runs full width
+       under them. */
+    .intro {
+        grid-template-columns: 96px 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "photo head"
+            "body body";
+        column-gap: 18px;
+    }
+
+    .intro-photo {
+        width: 96px;
+    }
+
+    .intro h1 {
+        align-self: center;
+        font-size: 31px;
+        margin: 0;
+    }
+
+    .intro p {
+        font-size: 19px;
+        margin-top: 18px;
+    }
+
+    .link-bar a {
+        flex: 1 1 auto;
+        font-size: 16px;
+        padding: 10px 6px;
+    }
+
+    /* Three plates across a phone are too small to see, so they turn
+       into a list: plate on the left, caption on the right. */
+    .plates {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .plate {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .plate picture {
+        flex: 0 0 104px;
+    }
+
+    .plate-caption {
+        flex-direction: column;
+        gap: 2px;
+        margin-top: 0;
+        font-size: 18px;
+    }
+
+    .plate-num,
+    .plate-title::after {
+        font-size: 16px;
+    }
+
+    /* Titles wrap on a phone, so each date goes under its title
+       and the leader goes away. */
+    .post-item {
+        flex-direction: column;
+        padding: 7px 0;
+    }
+
+    .post-title {
+        font-size: 18px;
+    }
+
+    .post-item::after {
+        display: none;
+    }
+
+    .post-date {
+        font-size: 16px;
+    }
+
+    .essay-header h1 {
+        font-size: 31px;
+    }
+
+    .essay-subtitle {
+        font-size: 18px;
+    }
+
     .essay-figure figcaption {
+        font-size: 16px;
         max-width: 100%;
     }
 
-    /* One button per row on a phone, so each label gets the full
-       measure back at the desktop type size. */
+    /* One link per row, each with the full width. */
     .essay-buttons {
         flex-direction: column;
-        gap: 10px;
     }
 
-    /* The column axis is now vertical, so the row-layout flex-basis would
-       set a 150px height. Each button goes back to hugging its label. */
     .essay-button {
         flex: 0 0 auto;
-        padding: 12px 20px;
+        border-left: none;
+        border-top: 1px solid var(--ink);
         font-size: 16px;
+        padding: 12px 16px;
+    }
+
+    .essay-button:first-child {
+        border-top: none;
     }
 
     .essay-button i {
         margin-right: 10px;
-        font-size: 22px;
-        vertical-align: -4px;
+        font-size: 20px;
+        vertical-align: -3px;
     }
 }
