@@ -17,31 +17,24 @@
     {%- endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
-<body class="{% if page.url == '/' %}page-home{% endif %}">
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-
-    <nav class="sidebar">
-        <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle navigation">
-            <i class="ph-bold ph-list"></i>
-        </label>
-
+<body class="{% if page.url == '/' %}page-home{% elsif page.collection %}page-{{ page.collection }}{% endif %}">
+    <header class="masthead">
+        <a class="masthead-name" href="/">John Hoeksema</a>
+        <nav class="masthead-nav" aria-label="Site">
         {%- for item in site.data.navigation %}
+        {%- if item.url != '/' %}
         {%- assign active = false %}
-        {%- if item.url == '/' %}
-            {%- if page.url == '/' %}{% assign active = true %}{% endif %}
-        {%- elsif page.url contains item.url %}
-            {%- assign active = true %}
+        {%- if page.url contains item.url %}{% assign active = true %}{% endif %}
+        {%- if item.url == '/writings' and page.collection == 'posts' %}{% assign active = true %}{% endif %}
+            <a href="{{ item.url }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ item.label | downcase }}</a>
         {%- endif %}
-        <a href="{{ item.url }}" class="nav-item{% if active %} active{% endif %}">
-            <i class="ph-bold {{ item.icon }}"></i>
-            <span class="nav-label">{{ item.label }}</span>
-        </a>
         {%- endfor %}
-    </nav>
+        </nav>
+    </header>
 
     <main class="content">
         {{ content }}
