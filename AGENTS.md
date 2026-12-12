@@ -55,7 +55,7 @@ All content pages use YAML frontmatter. Project files in `_projects/` require `t
 
 | Version | Date | Notes |
 |---|---|---|
-| 1.0 (beta) | 2026-12-11 | Copy of resume 2.2 with 4 cuts. In beta, each edit overwrites 1.0 (John's rule) |
+| 1.0 (beta) | 2026-12-11 | Copy of resume 2.2 with 4 cuts, then a "Custom Demos for Startups" entry (5 demos) and no "long-horizon tasks". 2 pages while in beta (John's call). In beta, each edit overwrites 1.0 (John's rule) |
 
 ## Custom domain
 
