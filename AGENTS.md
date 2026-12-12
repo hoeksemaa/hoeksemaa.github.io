@@ -47,6 +47,16 @@ All content pages use YAML frontmatter. Project files in `_projects/` require `t
 | 2.1 | 2026-11-06 | Edit of 2.0 in the same source file: "AI Engineer" at Fractal, a Cerelog role in place of the EOG project, and a "Tech Stack" section above Education |
 | 2.2 | 2026-11-10 | Edit of 2.1 in the same source file: a "Projects" section with Kowloon Walled City, no Dialect Modification bullet, each text size 1pt smaller, and 0.4in margins |
 
+## FDE resume
+
+- A second resume track for forward deployed engineer (FDE) roles. Source in John's job-search repo (`documents/resume-fde/resume.html`).
+- `assets/hoeksema-fde-resume.pdf` is always the latest FDE resume. John sends this link himself; no site page links it.
+- `assets/resumes/hoeksema-fde-resume-X.Y.pdf` keeps every FDE version.
+
+| Version | Date | Notes |
+|---|---|---|
+| 1.0 | 2026-12-11 | Copy of resume 2.2, no edits |
+
 ## Custom domain
 
 The site moved to https://johnhoeksema.com on 2026-09-29. John bought the domain with Cloudflare Registrar, so Cloudflare runs its DNS. `hoeksemaa.github.io`, `www`, and `http://` all redirect to `https://johnhoeksema.com`. John completed these steps:
